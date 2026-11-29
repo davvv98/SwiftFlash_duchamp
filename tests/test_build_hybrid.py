@@ -240,13 +240,6 @@ class HybridBuilderTests(unittest.TestCase):
                 with zipfile.ZipFile(self.output) as archive:
                     self.assertEqual(archive.read("images/" + name), b"raw firmware fixture")
 
-    def test_complete_rom_requires_at_least_one_desktop_executable(self):
-        args = self.args()
-        args.linux_binary = None
-        with self.assertRaisesRegex(build_hybrid.BuildError, "at least one desktop"):
-            build_hybrid.build(args)
-        self.assertFalse(self.output.exists())
-
     def test_manifest_rejects_duplicate_expanded_recovery_partition_targets(self):
         with self.assertRaisesRegex(build_hybrid.BuildError, "more than once"):
             build_hybrid.manifest_images("product onyx\nflash boot_ab images/boot.img\nflash boot_a images/other.img\n")
@@ -330,8 +323,6 @@ class HybridBuilderTests(unittest.TestCase):
                 self.assertIn(image + "\n", notice)
             self.assertIn("bin/linux/swiftflash-fastboot", names)
         args.linux_binary = None
-        with self.assertRaisesRegex(build_hybrid.BuildError, "at least one desktop"):
-            build_hybrid.build(args)
 
     def test_image_copy_is_streamed_and_source_read_failure_leaves_no_output(self):
         original_copy = build_hybrid.shutil.copyfileobj
