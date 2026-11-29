@@ -1,48 +1,34 @@
-# POCO F7 / onyx package template. Supply matching extracted ROM images.
-# Order and literal *_ab names follow the reference package's fastboot design.
-# The regional modem branch requires the appropriate image; no fallback occurs.
-product onyx
-set_active a
-flash abl_ab images/abl.img
-flash aop_ab images/aop.img
-flash aop_config_ab images/aop_config.img
-flash bluetooth_ab images/bluetooth.img
-flash countrycode_ab images/countrycode.img
-flash cpucp_ab images/cpucp.img
-flash cpucp_dtb_ab images/cpucp_dtb.img
-flash devcfg_ab images/devcfg.img
-flash dsp_ab images/dsp.img
-flash dtbo_ab images/dtbo.img
-flash featenabler_ab images/featenabler.img
-flash hyp_ab images/hyp.img
-flash idmanager_ab images/idmanager.img
-flash imagefv_ab images/imagefv.img
-flash keymaster_ab images/keymaster.img
-flash modem_ab images/modem.img
-flash_region modemfirmware_ab CN images/modemfirmware.img images/modemfirmware_ww.img
-flash multiimgqti_ab images/multiimgqti.img
-flash pvmfw_ab images/pvmfw.img
-flash qupfw_ab images/qupfw.img
-flash shrm_ab images/shrm.img
-flash soccp_dcd_ab images/soccp_dcd.img
-flash soccp_debug_ab images/soccp_debug.img
-flash spuservice_ab images/spuservice.img
-flash tz_ab images/tz.img
-flash uefi_ab images/uefi.img
-flash uefisecapp_ab images/uefisecapp.img
-flash vbmeta_ab images/vbmeta.img
-flash vbmeta_system_ab images/vbmeta_system.img
-flash vm-bootsys_ab images/vm-bootsys.img
-flash xbl_ab images/xbl.img
-flash xbl_config_ab images/xbl_config.img
-flash xbl_ramdump_ab images/xbl_ramdump.img
+# duchamp (POCO X6 Pro, MT6897) - recovery-only manifest
+# Particiones tomadas del update-binary de HyperOS OS2.0.209.0.VNLCNXM.
+# Sin set_active: el script original tampoco cambia de slot (no requiere bootctl).
+product duchamp
 flash boot_ab images/boot.img
 flash init_boot_ab images/init_boot.img
 flash vendor_boot_ab images/vendor_boot.img
-flash recovery_ab images/ofox.img
-reboot fastboot
+flash preloader_raw_ab images/preloader_raw.img
+flash apusys_ab images/apusys.img
+flash audio_dsp_ab images/audio_dsp.img
+flash ccu_ab images/ccu.img
+flash connsys_bt_ab images/connsys_bt.img
+flash connsys_gnss_ab images/connsys_gnss.img
+flash connsys_wifi_ab images/connsys_wifi.img
+flash dpm_ab images/dpm.img
+flash dtbo_ab images/dtbo.img
+flash gpueb_ab images/gpueb.img
+flash gz_ab images/gz.img
+flash lk_ab images/lk.img
+flash logo_ab images/logo.img
+flash mcf_ota_ab images/mcf_ota.img
+flash mcupm_ab images/mcupm.img
+flash modem_ab images/modem.img
+flash mvpu_algo_ab images/mvpu_algo.img
+flash pi_img_ab images/pi_img.img
+flash scp_ab images/scp.img
+flash spmfw_ab images/spmfw.img
+flash sspm_ab images/sspm.img
+flash tee_ab images/tee.img
+flash vbmeta_ab images/vbmeta.img
+flash vbmeta_system_ab images/vbmeta_system.img
+flash vbmeta_vendor_ab images/vbmeta_vendor.img
+flash vcp_ab images/vcp.img
 flash super images/super.img
-reboot bootloader
-wipe metadata
-wipe userdata
-reboot system
