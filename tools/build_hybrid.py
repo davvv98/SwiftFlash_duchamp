@@ -331,9 +331,7 @@ def _inside(path, root):
 
 def build(args, progress=None):
     """Validate inputs, then atomically create the archive. Return its path."""
-    if not args.template and not any(getattr(args, platform + "_binary") is not None for platform in PLATFORMS):
-        raise BuildError("a hybrid ROM ZIP requires at least one desktop --windows-binary, --linux-binary, or --macos-binary")
-    compress = args.compression == "zstd" and args.images is not None
+      compress = args.compression == "zstd" and args.images is not None
     if compress and zstd is None:
         raise BuildError("zstd compression requires Python 3.14 or newer (compression.zstd); use --compression none")
     if not 1 <= args.zstd_level <= 22:
