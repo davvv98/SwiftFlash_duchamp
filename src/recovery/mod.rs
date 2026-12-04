@@ -406,7 +406,7 @@ impl<R: Read, W: Write> Read for ProgressReader<'_, R, W> {
             if step > self.last_step {
                 self.last_step = step;
                 let filled = step as usize;
-                let bar = format!("{}{}", "█".repeat(filled), "░".repeat(10 - filled));
+                let bar = format!("[{}{}]", "=".repeat(filled), " ".repeat(10 - filled));
                 ui_print(self.pipe, &format!("    {bar}  {}%", step * 10));
             }
         }
