@@ -387,6 +387,7 @@ struct ProgressReader<'a, R, W: Write> {
     start: f64,
     span: f64,
     reported: u32,
+    last_step: u32,
 }
 
 impl<R: Read, W: Write> Read for ProgressReader<'_, R, W> {
@@ -399,6 +400,15 @@ impl<R: Read, W: Write> Read for ProgressReader<'_, R, W> {
         if permille > self.reported {
             self.reported = permille;
             ui_command(self.pipe, &format!("set_progress {fraction:.3}"));
+        }
+        if self.length >= 256 * 1024 * 1024 {
+            let step = ((self.read.min(self.length) * 10) / self.length.max(1)) as u32;
+            if step > self.last_step {
+                self.last_step = step;
+                let filled = step as usize;
+                let bar = format!("{}{}", "█".repeat(filled), "░".repeat(10 - filled));
+                ui_print(self.pipe, &format!("    {bar}  {}%", step * 10));
+            }
         }
         Ok(count)
     }
@@ -439,6 +449,7 @@ fn flash_prepared<R: Read + Seek>(
             start: done_bytes as f64 / total_bytes as f64,
             span: flash.size as f64 / total_bytes as f64,
             reported: 0,
+            last_step: 0,
         };
         let written = expand_image(source, &mut flash.output, flash.format)
             .map_err(|e| format!("Flashing {} failed: {e}", flash.specification.partition))?;
